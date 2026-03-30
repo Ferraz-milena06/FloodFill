@@ -38,7 +38,7 @@ public class FloodFill {
             if (visitado[px][py]) continue;
 
             Color corPixel = new Color(imagem.getRGB(px, py));
-            if (!isCorSimilar(corPixel, corAlvo, 10)) continue;
+            if (!isCorSimilar(corPixel, corAlvo, 3)) continue;
 
             imagem.setRGB(px, py, novaCor.getRGB());
             visitado[px][py] = true;
@@ -70,7 +70,7 @@ public class FloodFill {
             if (visitado[px][py]) continue;
 
             Color corPixel = new Color(imagem.getRGB(px, py));
-            if (!isCorSimilar(corPixel, corAlvo, 10)) continue;
+            if (!isCorSimilar(corPixel, corAlvo, 3)) continue;
 
             imagem.setRGB(px, py, novaCor.getRGB());
             visitado[px][py] = true;
@@ -116,11 +116,12 @@ public class FloodFill {
     }
 
     private boolean isBranco(Color cor) {
-        int tolerancia = 10;
-        return cor.getRed() > 255 - tolerancia &&
-                cor.getGreen() > 255 - tolerancia &&
-                cor.getBlue() > 255 - tolerancia;
+        int tolerancia = 3;
+        return cor.getRed() > 252 - tolerancia &&
+                cor.getGreen() > 252 - tolerancia &&
+                cor.getBlue() > 252 - tolerancia;
     }
+
 
     private boolean isCorSimilar(Color a, Color b, int tolerancia) {
         return Math.abs(a.getRed() - b.getRed()) <= tolerancia &&
